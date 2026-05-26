@@ -6,9 +6,13 @@ import java.util.Map;
  * @author Yihleego
  */
 public class Meta {
+
     private Font font;
+
     private Option option;
+
     private Map<Integer, String[]> figletMap;
+
     private String comment;
 
     public Meta(Font font, Option option, Map<Integer, String[]> figletMap, String comment) {
@@ -19,35 +23,34 @@ public class Meta {
     }
 
     public Font getFont() {
-        return font;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFont(Font font) {
-        this.font = font;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Option getOption() {
-        return option;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOption(Option option) {
-        this.option = option;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<Integer, String[]> getFigletMap() {
-        return figletMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFigletMap(Map<Integer, String[]> figletMap) {
-        this.figletMap = figletMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getComment() {
-        return comment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setComment(String comment) {
-        this.comment = comment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -4,23 +4,31 @@ package io.leego.banana;
  * @author Yihleego
  */
 public class Option {
+
     private Integer baseline;
+
     private Integer codeTagCount;
+
     private Rule rule;
+
     private Integer fullLayout;
+
     private String hardBlank;
+
     private Integer height;
+
     private Integer maxLength;
+
     private Integer numCommentLines;
+
     private Integer oldLayout;
+
     private Integer printDirection;
 
     public Option() {
     }
 
-    public Option(Integer baseline, Integer codeTagCount, Rule rule,
-                  Integer fullLayout, String hardBlank, Integer height,
-                  Integer maxLength, Integer numCommentLines, Integer oldLayout, Integer printDirection) {
+    public Option(Integer baseline, Integer codeTagCount, Rule rule, Integer fullLayout, String hardBlank, Integer height, Integer maxLength, Integer numCommentLines, Integer oldLayout, Integer printDirection) {
         this.baseline = baseline;
         this.codeTagCount = codeTagCount;
         this.rule = rule;
@@ -34,89 +42,86 @@ public class Option {
     }
 
     public Option copy() {
-        return new Option(baseline, codeTagCount, rule != null ? rule.copy() : null,
-                fullLayout, hardBlank, height,
-                maxLength, numCommentLines, oldLayout, printDirection);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getBaseline() {
-        return baseline;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBaseline(Integer baseline) {
-        this.baseline = baseline;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getCodeTagCount() {
-        return codeTagCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCodeTagCount(Integer codeTagCount) {
-        this.codeTagCount = codeTagCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Rule getRule() {
-        return rule;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRule(Rule rule) {
-        this.rule = rule;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getFullLayout() {
-        return fullLayout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFullLayout(Integer fullLayout) {
-        this.fullLayout = fullLayout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getHardBlank() {
-        return hardBlank;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHardBlank(String hardBlank) {
-        this.hardBlank = hardBlank;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getHeight() {
-        return height;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHeight(Integer height) {
-        this.height = height;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getMaxLength() {
-        return maxLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMaxLength(Integer maxLength) {
-        this.maxLength = maxLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getNumCommentLines() {
-        return numCommentLines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setNumCommentLines(Integer numCommentLines) {
-        this.numCommentLines = numCommentLines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getOldLayout() {
-        return oldLayout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOldLayout(Integer oldLayout) {
-        this.oldLayout = oldLayout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getPrintDirection() {
-        return printDirection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPrintDirection(Integer printDirection) {
-        this.printDirection = printDirection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
-

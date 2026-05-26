@@ -10,38 +10,72 @@ import java.util.Map;
  * @author Yihleego
  */
 public class Ansi {
-    /** Ansi-Colors */
+
+    /**
+     * Ansi-Colors
+     */
     public static final Ansi BLACK;
+
     public static final Ansi RED;
+
     public static final Ansi GREEN;
+
     public static final Ansi YELLOW;
+
     public static final Ansi BLUE;
+
     public static final Ansi PURPLE;
+
     public static final Ansi CYAN;
+
     public static final Ansi WHITE;
-    /** Background-Colors */
+
+    /**
+     * Background-Colors
+     */
     public static final Ansi BG_BLACK;
+
     public static final Ansi BG_RED;
+
     public static final Ansi BG_GREEN;
+
     public static final Ansi BG_YELLOW;
+
     public static final Ansi BG_BLUE;
+
     public static final Ansi BG_PURPLE;
+
     public static final Ansi BG_CYAN;
+
     public static final Ansi BG_WHITE;
-    /** Others */
+
+    /**
+     * Others
+     */
     public static final Ansi NORMAL;
+
     public static final Ansi BOLD;
+
     public static final Ansi FAINT;
+
     public static final Ansi ITALIC;
+
     public static final Ansi UNDERLINE;
+
     public static final Ansi SLOW_BLINK;
+
     public static final Ansi RAPID_BLINK;
+
     public static final Ansi REVERSE_VIDEO;
+
     public static final Ansi CONCEAL;
+
     public static final Ansi CROSSED_OUT;
+
     public static final Ansi PRIMARY;
 
     private static final List<Ansi> VALUES;
+
     private static final Map<String, Ansi> MAP;
 
     static {
@@ -88,51 +122,30 @@ public class Ansi {
     }
 
     public String getCode() {
-        return code;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getAnsi() {
-        return "\033[" + code + "m";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String ansify(String text, Ansi style) {
-        if (text == null || text.isEmpty() || style == null) {
-            return text;
-        }
-        return style.getAnsi() + text + NORMAL.getAnsi();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String ansify(String text, Ansi... styles) {
-        if (text == null || text.isEmpty() || styles == null || styles.length == 0) {
-            return text;
-        }
-        int count = 0;
-        StringBuilder sb = new StringBuilder("\033[");
-        for (Ansi style : styles) {
-            if (style != null) {
-                sb.append(style.getCode()).append(";");
-            } else {
-                count++;
-            }
-        }
-        if (count == styles.length) {
-            return text;
-        }
-        sb.deleteCharAt(sb.length() - 1);
-        return sb.append("m").append(text).append(NORMAL.getAnsi()).toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static List<Ansi> values() {
-        return VALUES;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Ansi get(String code) {
-        return MAP.get(code);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Ansi getOrDefault(String code, Ansi defaultValue) {
-        Ansi ansi;
-        return (ansi = MAP.get(code)) != null ? ansi : defaultValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

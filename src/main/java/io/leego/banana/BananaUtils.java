@@ -20,12 +20,19 @@ import java.util.concurrent.ConcurrentMap;
  * @author Yihleego
  */
 public final class BananaUtils {
+
     private static final int INVALID = 0;
+
     private static final int VALID = 1;
+
     private static final int END = 2;
+
     private static final String EMPTY = "";
+
     private static final String WHITESPACE = " ";
+
     private static final List<Integer> CODES;
+
     private static final ConcurrentMap<Font, Meta> cache = new ConcurrentHashMap<>();
 
     static {
@@ -47,7 +54,7 @@ public final class BananaUtils {
      * @return all fonts.
      */
     public static List<Font> fonts() {
-        return Font.values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,7 +63,7 @@ public final class BananaUtils {
      * @return the FIGlet of the text.
      */
     public static String bananaify(String text) {
-        return bananaify(text, null, null, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,7 +74,7 @@ public final class BananaUtils {
      * @return the FIGlet of the text.
      */
     public static String bananaify(String text, Layout horizontalLayout, Layout verticalLayout) {
-        return bananaify(text, null, horizontalLayout, verticalLayout);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,7 +84,7 @@ public final class BananaUtils {
      * @return the FIGlet of the text.
      */
     public static String bananaify(String text, Font font) {
-        return bananaify(text, font, null, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,18 +96,7 @@ public final class BananaUtils {
      * @return the FIGlet of the text.
      */
     public static String bananaify(String text, Font font, Layout horizontalLayout, Layout verticalLayout) {
-        String[] lines = generateFiglet(text, font, horizontalLayout, verticalLayout);
-        if (lines == null || lines.length == 0) {
-            return EMPTY;
-        }
-        StringBuilder sb = new StringBuilder();
-        for (String s : lines) {
-            sb.append(s).append('\n');
-        }
-        if (sb.length() > 1) {
-            sb.setLength(sb.length() - 1);
-        }
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,7 +106,7 @@ public final class BananaUtils {
      * @return the FIGlet of the text.
      */
     public static String bananansi(String text, Ansi... styles) {
-        return bananansi(text, null, null, null, styles);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,7 +118,7 @@ public final class BananaUtils {
      * @return the FIGlet of the text.
      */
     public static String bananansi(String text, Layout horizontalLayout, Layout verticalLayout, Ansi... styles) {
-        return bananansi(text, null, horizontalLayout, verticalLayout, styles);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,7 +129,7 @@ public final class BananaUtils {
      * @return the FIGlet of the text.
      */
     public static String bananansi(String text, Font font, Ansi... styles) {
-        return bananansi(text, font, null, null, styles);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,18 +142,7 @@ public final class BananaUtils {
      * @return the FIGlet of the text.
      */
     public static String bananansi(String text, Font font, Layout horizontalLayout, Layout verticalLayout, Ansi... styles) {
-        String[] lines = generateFiglet(text, font, horizontalLayout, verticalLayout);
-        if (lines == null || lines.length == 0) {
-            return EMPTY;
-        }
-        StringBuilder sb = new StringBuilder();
-        for (String s : lines) {
-            sb.append(Ansi.ansify(s, styles)).append('\n');
-        }
-        if (sb.length() > 1) {
-            sb.setLength(sb.length() - 1);
-        }
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,24 +154,7 @@ public final class BananaUtils {
      * @return the FIGlet of the text.
      */
     public static String[] generateFiglet(String text, Font font, Layout horizontalLayout, Layout verticalLayout) {
-        if (text == null) {
-            return new String[0];
-        }
-        Meta meta = getMeta(font);
-        if (meta == null) {
-            return new String[0];
-        }
-        Option option = setLayout(meta.getOption(), horizontalLayout, verticalLayout);
-        String[] lines = text.split("\\r?\\n");
-        String[][] figletLines = new String[lines.length][];
-        for (int i = 0; i < lines.length; i++) {
-            figletLines[i] = generateFigletLine(lines[i], meta.getFigletMap(), option);
-        }
-        String[] output = figletLines[0];
-        for (int i = 1; i < figletLines.length; i++) {
-            output = smushVerticalFigletLines(output, figletLines[i], option);
-        }
-        return output;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Meta getMeta(Font font) {
@@ -209,8 +177,8 @@ public final class BananaUtils {
         // Reads file content.
         List<String> data = new ArrayList<>();
         try (InputStream inputStream = font.getInputStream();
-             InputStreamReader inputStreamReader = new InputStreamReader(inputStream, font.getCharset());
-             BufferedReader bufferedReader = new BufferedReader(inputStreamReader)) {
+            InputStreamReader inputStreamReader = new InputStreamReader(inputStream, font.getCharset());
+            BufferedReader bufferedReader = new BufferedReader(inputStreamReader)) {
             String line;
             while ((line = bufferedReader.readLine()) != null) {
                 data.add(line);
@@ -241,7 +209,6 @@ public final class BananaUtils {
         List<Integer> codes = CODES;
         int height = option.getHeight();
         Map<Integer, String[]> figletMap = new HashMap<>(codes.size());
-
         // Reads font character
         for (int i = 0; i < codes.size(); i++) {
             Integer code = codes.get(i);
@@ -257,21 +224,21 @@ public final class BananaUtils {
                     break;
                 }
                 String charRow = data.get(row);
-
                 // inspired by readfontchar method in figlet.c
                 // https://github.com/cmatsuoka/figlet/blob/202a0a8110650a943f1125f536b3bb455cf72ee1/figlet.c#L1146-L1168
                 // endmarks my differ for each characters in tlf files
-                int charIndex = charRow.length() - 1; // starts at the end
-
-                while (charIndex >= 0 && Character.isWhitespace(charRow.charAt(charIndex))) { // remove trailing space
+                // starts at the end
+                int charIndex = charRow.length() - 1;
+                while (charIndex >= 0 && Character.isWhitespace(charRow.charAt(charIndex))) {
+                    // remove trailing space
                     charIndex--;
                 }
-
-                char endChar = charRow.charAt(charIndex); // first endmark
-                while (charIndex >= 0 && charRow.charAt(charIndex) == endChar) { // remove all endmarks
+                // first endmark
+                char endChar = charRow.charAt(charIndex);
+                while (charIndex >= 0 && charRow.charAt(charIndex) == endChar) {
+                    // remove all endmarks
                     charIndex--;
                 }
-
                 figlet[j] = charRow.substring(0, charIndex + 1);
             }
         }
@@ -307,8 +274,7 @@ public final class BananaUtils {
     }
 
     private static Option setLayout(Option option, Layout horizontalLayout, Layout verticalLayout) {
-        if ((horizontalLayout == null || horizontalLayout == Layout.DEFAULT)
-                && (verticalLayout == null || verticalLayout == Layout.DEFAULT)) {
+        if ((horizontalLayout == null || horizontalLayout == Layout.DEFAULT) && (verticalLayout == null || verticalLayout == Layout.DEFAULT)) {
             return option;
         }
         Option newOption = option.copy();
@@ -483,66 +449,31 @@ public final class BananaUtils {
                 if (!rules.containsKey(key)) {
                     rules.put(key, value);
                 }
-            } else if (!equals(RuleEnum.HORIZONTAL_LAYOUT_SMUSH.getKey(), key)
-                    && !equals(RuleEnum.VERTICAL_LAYOUT_SMUSH.getKey(), key)) {
+            } else if (!equals(RuleEnum.HORIZONTAL_LAYOUT_SMUSH.getKey(), key) && !equals(RuleEnum.VERTICAL_LAYOUT_SMUSH.getKey(), key)) {
                 rules.put(key, 0);
             }
         }
-        Rule rule = new Rule(
-                Layout.get(rules.get(RuleEnum.HORIZONTAL_LAYOUT_SMUSH.getKey())),
-                equals(rules.get(RuleEnum.HORIZONTAL_1.getKey()), 1),
-                equals(rules.get(RuleEnum.HORIZONTAL_2.getKey()), 1),
-                equals(rules.get(RuleEnum.HORIZONTAL_3.getKey()), 1),
-                equals(rules.get(RuleEnum.HORIZONTAL_4.getKey()), 1),
-                equals(rules.get(RuleEnum.HORIZONTAL_5.getKey()), 1),
-                equals(rules.get(RuleEnum.HORIZONTAL_6.getKey()), 1),
-                Layout.get(rules.get(RuleEnum.VERTICAL_LAYOUT_SMUSH.getKey())),
-                equals(rules.get(RuleEnum.VERTICAL_1.getKey()), 1),
-                equals(rules.get(RuleEnum.VERTICAL_2.getKey()), 1),
-                equals(rules.get(RuleEnum.VERTICAL_3.getKey()), 1),
-                equals(rules.get(RuleEnum.VERTICAL_4.getKey()), 1),
-                equals(rules.get(RuleEnum.VERTICAL_5.getKey()), 1)
-        );
+        Rule rule = new Rule(Layout.get(rules.get(RuleEnum.HORIZONTAL_LAYOUT_SMUSH.getKey())), equals(rules.get(RuleEnum.HORIZONTAL_1.getKey()), 1), equals(rules.get(RuleEnum.HORIZONTAL_2.getKey()), 1), equals(rules.get(RuleEnum.HORIZONTAL_3.getKey()), 1), equals(rules.get(RuleEnum.HORIZONTAL_4.getKey()), 1), equals(rules.get(RuleEnum.HORIZONTAL_5.getKey()), 1), equals(rules.get(RuleEnum.HORIZONTAL_6.getKey()), 1), Layout.get(rules.get(RuleEnum.VERTICAL_LAYOUT_SMUSH.getKey())), equals(rules.get(RuleEnum.VERTICAL_1.getKey()), 1), equals(rules.get(RuleEnum.VERTICAL_2.getKey()), 1), equals(rules.get(RuleEnum.VERTICAL_3.getKey()), 1), equals(rules.get(RuleEnum.VERTICAL_4.getKey()), 1), equals(rules.get(RuleEnum.VERTICAL_5.getKey()), 1));
         if (rule.getHorizontalLayout() == null) {
             if (oldLayout == 0) {
                 rule.setHorizontalLayout(Layout.FITTED);
             } else if (oldLayout == -1) {
                 rule.setHorizontalLayout(Layout.FULL);
-            } else if (rule.isHorizontal1()
-                    || rule.isHorizontal2()
-                    || rule.isHorizontal3()
-                    || rule.isHorizontal4()
-                    || rule.isHorizontal5()
-                    || rule.isHorizontal6()) {
+            } else if (rule.isHorizontal1() || rule.isHorizontal2() || rule.isHorizontal3() || rule.isHorizontal4() || rule.isHorizontal5() || rule.isHorizontal6()) {
                 rule.setHorizontalLayout(Layout.SMUSH_R);
             } else {
                 rule.setHorizontalLayout(Layout.SMUSH_U);
             }
-        } else if (rule.getHorizontalLayout() == Layout.SMUSH_U
-                && rule.isHorizontal1()
-                || rule.isHorizontal2()
-                || rule.isHorizontal3()
-                || rule.isHorizontal4()
-                || rule.isHorizontal5()
-                || rule.isHorizontal6()) {
+        } else if (rule.getHorizontalLayout() == Layout.SMUSH_U && rule.isHorizontal1() || rule.isHorizontal2() || rule.isHorizontal3() || rule.isHorizontal4() || rule.isHorizontal5() || rule.isHorizontal6()) {
             rule.setHorizontalLayout(Layout.SMUSH_R);
         }
         if (rule.getVerticalLayout() == null) {
-            if (rule.isVertical1()
-                    || rule.isVertical2()
-                    || rule.isVertical3()
-                    || rule.isVertical4()
-                    || rule.isVertical5()) {
+            if (rule.isVertical1() || rule.isVertical2() || rule.isVertical3() || rule.isVertical4() || rule.isVertical5()) {
                 rule.setVerticalLayout(Layout.SMUSH_R);
             } else {
                 rule.setVerticalLayout(Layout.FULL);
             }
-        } else if (rule.getVerticalLayout() == Layout.SMUSH_U
-                && rule.isVertical1()
-                || rule.isVertical2()
-                || rule.isVertical3()
-                || rule.isVertical4()
-                || rule.isVertical5()) {
+        } else if (rule.getVerticalLayout() == Layout.SMUSH_U && rule.isVertical1() || rule.isVertical2() || rule.isVertical3() || rule.isVertical4() || rule.isVertical5()) {
             rule.setVerticalLayout(Layout.SMUSH_R);
         }
         return rule;
@@ -992,5 +923,4 @@ public final class BananaUtils {
     private static boolean equals(Object a, Object b) {
         return (a == b) || (a != null && a.equals(b));
     }
-
 }

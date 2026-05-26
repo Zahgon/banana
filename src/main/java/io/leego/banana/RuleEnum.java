@@ -4,6 +4,7 @@ package io.leego.banana;
  * @author Yihleego
  */
 public enum RuleEnum {
+
     VERTICAL_LAYOUT_SMUSH("vLayout", 16384, Layout.SMUSH_U.getCode()),
     VERTICAL_LAYOUT_FITTED("vLayout", 8192, Layout.FITTED.getCode()),
     VERTICAL_5("v5", 4096, 1),
@@ -21,7 +22,9 @@ public enum RuleEnum {
     HORIZONTAL_1("h1", 1, 1);
 
     private final String key;
+
     private final int code;
+
     private final int value;
 
     RuleEnum(String key, int code, int value) {
@@ -31,15 +34,14 @@ public enum RuleEnum {
     }
 
     public String getKey() {
-        return key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getCode() {
-        return code;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     public int getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
